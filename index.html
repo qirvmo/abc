@@ -559,5 +559,21 @@ sections.forEach(sec=>observer.observe(sec));
   react:{opacityDefault:0.72,opacityOnHover:0.92}
 }) */
 </script>
+  <audio id="bgm" src="/bgm.mp3" loop autoplay muted preload="auto"></audio>
+
+<script>
+(function(){
+  const a = document.getElementById("bgm");
+  a.volume = 0.6;                       // 音量，0~1，别开满
+  const unmute = () => {
+    a.muted = false;
+    a.play().catch(() => {});
+    ["click","touchstart","scroll","keydown"].forEach(ev =>
+      document.removeEventListener(ev, unmute));
+  };
+  ["click","touchstart","scroll","keydown"].forEach(ev =>
+    document.addEventListener(ev, unmute, {passive:true}));
+})();
+</script>
 </body>
 </html>
